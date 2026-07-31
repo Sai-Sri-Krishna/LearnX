@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LearnX User Profile & Settings — View and update your profile, goals, and institution information.">
+  <title>User Profile — LearnX</title>
+  <link rel="stylesheet" href="../static/css/base.css">
+  <link rel="stylesheet" href="../static/css/components.css">
+  <link rel="stylesheet" href="../static/css/pages/profile.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- ── Sidebar ──────────────────────────────────────── -->
+    <aside class="app-sidebar" id="app-sidebar" role="navigation" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo" aria-hidden="true">L</div>
+        <span class="sidebar-brand-text gradient-text">LearnX</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <span class="nav-section-label">Navigation</span>
+        <a href="student-dashboard.html" class="nav-link" id="nav-dashboard-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">dashboard</span>Dashboard
+        </a>
+        <a href="chatbot.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">smart_toy</span>AI Mentor
+        </a>
+        <a href="quiz.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">quiz</span>Quiz &amp; Practice
+        </a>
+        <a href="report.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">insights</span>My Progress
+        </a>
+        <span class="nav-section-label" style="margin-top: var(--space-4);">Account</span>
+        <a href="profile.html" class="nav-link active" aria-current="page">
+          <span class="material-icons-round nav-icon" aria-hidden="true">person</span>Profile &amp; Settings
+        </a>
+        <a href="index.html" class="nav-link" id="logout-btn">
+          <span class="material-icons-round nav-icon" aria-hidden="true">logout</span>Log Out
+        </a>
+      </nav>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-user-avatar" aria-hidden="true">AS</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">Arjun Sharma</div>
+          <div class="user-role" id="sidebar-user-role">Student</div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" role="presentation" aria-hidden="true"></div>
+
+    <!-- ── Main ─────────────────────────────────────────── -->
+    <main class="app-main">
+      <header class="app-header">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="app-sidebar">
+          <span class="material-icons-round" aria-hidden="true">menu</span>
+        </button>
+        <div style="flex:1; display:flex; align-items:center; gap:var(--space-3); margin-left:var(--space-3);">
+          <span class="badge badge-primary">User Profile &amp; Settings</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:var(--space-3);">
+          <a href="student-dashboard.html" class="btn btn-ghost btn-sm">Back to Dashboard</a>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="profile-layout">
+
+          <!-- Header Card -->
+          <div class="profile-header-card animate-fade-in" role="region" aria-label="Profile summary">
+            <div class="profile-avatar-large" id="profile-avatar-large">AS</div>
+            <div class="profile-main-info">
+              <h1 class="profile-name-text gradient-text" id="profile-header-name">Arjun Sharma</h1>
+              <div class="profile-role-text" id="profile-header-role">B.Tech Computer Science · Semester 5</div>
+              <div class="profile-badges-row">
+                <span class="badge badge-primary" id="profile-badge-role">Student</span>
+                <span class="badge badge-secondary" id="profile-badge-institution">IIT</span>
+                <span class="badge badge-warning">⚡ 14 Day Streak</span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm" id="reset-db-btn" title="Reset to default mock data" style="margin-left: auto;">
+              <span class="material-icons-round" aria-hidden="true">restart_alt</span>
+              Reset Data
+            </button>
+          </div>
+
+          <!-- Profile Grid -->
+          <div class="profile-grid">
+
+            <!-- Edit Form -->
+            <div class="profile-form-card animate-fade-in-up" style="animation-delay: 100ms;">
+              <h2 style="font-size: var(--text-lg); margin-bottom: var(--space-4); display: flex; align-items: center; gap: var(--space-2);">
+                <span class="material-icons-round" style="color: var(--color-primary);" aria-hidden="true">edit</span>
+                Edit Profile Information
+              </h2>
+
+              <form id="profile-form" novalidate aria-label="Edit Profile Form">
+                <div class="form-group" style="margin-bottom: var(--space-4);">
+                  <label for="profile-name-input" class="form-label">Full Name</label>
+                  <input type="text" id="profile-name-input" class="form-input" required aria-required="true">
+                </div>
+
+                <div class="form-group" style="margin-bottom: var(--space-4);">
+                  <label for="profile-email-input" class="form-label">Email Address</label>
+                  <input type="email" id="profile-email-input" class="form-input" required aria-required="true">
+                </div>
+
+                <div class="grid-2" style="gap: var(--space-4); margin-bottom: var(--space-4);">
+                  <div class="form-group">
+                    <label for="profile-course-input" class="form-label">Course / Dept</label>
+                    <input type="text" id="profile-course-input" class="form-input">
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-institution-input" class="form-label">Institution</label>
+                    <input type="text" id="profile-institution-input" class="form-input">
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: var(--space-4);">
+                  <label for="profile-bio-input" class="form-label">Bio / Interests</label>
+                  <textarea id="profile-bio-input" class="form-textarea" rows="3"></textarea>
+                </div>
+
+                <div class="form-group" style="margin-bottom: var(--space-6);">
+                  <label for="profile-goal-input" class="form-label">Current Academic Goal</label>
+                  <input type="text" id="profile-goal-input" class="form-input" placeholder="e.g. Master AVL Trees & DP before Mid-Terms">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-full" id="save-profile-btn">
+                  <span class="material-icons-round" aria-hidden="true">save</span>
+                  Save Changes (CRUD Update)
+                </button>
+              </form>
+            </div>
+
+            <!-- Stats & Achievements Sidebar -->
+            <div class="profile-sidebar-card">
+              <div class="card animate-fade-in-up" style="animation-delay: 150ms;">
+                <h3 style="font-size: var(--text-base); margin-bottom: var(--space-3);">Academic Snapshot</h3>
+                <div class="stat-box-row">
+                  <div class="stat-box">
+                    <div class="stat-box-num" style="color: var(--color-primary-light);" id="stat-xp">4,820</div>
+                    <div class="stat-box-label">Total XP</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-box-num" style="color: var(--color-secondary);" id="stat-rank">#12</div>
+                    <div class="stat-box-label">Rank</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-box-num" style="color: #FF6B35;" id="stat-streak">14</div>
+                    <div class="stat-box-label">Streak</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card animate-fade-in-up" style="animation-delay: 200ms;">
+                <h3 style="font-size: var(--text-base); margin-bottom: var(--space-3);">Badges Earned 🏆</h3>
+                <div style="display:flex; flex-direction:column; gap: var(--space-3);">
+                  <div style="display:flex; align-items:center; gap: var(--space-3);">
+                    <div style="font-size:24px;">🔥</div>
+                    <div>
+                      <div style="font-size: var(--text-sm); font-weight: var(--fw-semibold);">Consistency King</div>
+                      <div style="font-size: var(--text-xs); color: var(--text-muted);">Maintained a 14-day study streak</div>
+                    </div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap: var(--space-3);">
+                    <div style="font-size:24px;">🎯</div>
+                    <div>
+                      <div style="font-size: var(--text-sm); font-weight: var(--fw-semibold);">Quiz Master</div>
+                      <div style="font-size: var(--text-xs); color: var(--text-muted);">Scored 85%+ in Data Structures</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    window.LearnXDatabaseState = {{ db_state | tojson | safe }};
+  </script>
+  <script src="../static/js/mock-data.js"></script>
+  <script src="../static/js/utils.js"></script>
+  <script src="../static/js/crud-engine.js"></script>
+  <script src="../static/js/profile.js"></script>
+</body>
+</html>

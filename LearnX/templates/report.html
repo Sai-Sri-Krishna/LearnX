@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LearnX Progress Report — Visual breakdown of your strengths, weak areas, and AI-powered study recommendations.">
+  <title>My Progress Report — LearnX</title>
+  <link rel="stylesheet" href="../static/css/base.css">
+  <link rel="stylesheet" href="../static/css/components.css">
+  <link rel="stylesheet" href="../static/css/pages/report.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- ── Sidebar ──────────────────────────────────────── -->
+    <aside class="app-sidebar" id="app-sidebar" role="navigation" aria-label="Student navigation">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo" aria-hidden="true">L</div>
+        <span class="sidebar-brand-text gradient-text">LearnX</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <span class="nav-section-label">Learning</span>
+        <a href="student-dashboard.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">dashboard</span>Dashboard
+        </a>
+        <a href="chatbot.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">smart_toy</span>AI Mentor
+        </a>
+        <a href="quiz.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">quiz</span>Quiz &amp; Practice
+        </a>
+        <a href="report.html" class="nav-link active" aria-current="page">
+          <span class="material-icons-round nav-icon" aria-hidden="true">insights</span>My Progress
+        </a>
+        <span class="nav-section-label" style="margin-top: var(--space-4);">Resources</span>
+        <a href="#" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">library_books</span>Study Materials
+        </a>
+        <a href="#" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">assignment</span>Assignments
+          <span class="nav-badge" aria-label="2 pending">2</span>
+        </a>
+        <span class="nav-section-label" style="margin-top: var(--space-4);">Account</span>
+        <a href="#" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">person</span>Profile
+        </a>
+        <a href="index.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">logout</span>Log Out
+        </a>
+      </nav>
+      <div class="sidebar-user">
+        <div class="user-avatar" aria-hidden="true">AS</div>
+        <div class="user-info">
+          <div class="user-name">Arjun Sharma</div>
+          <div class="user-role">B.Tech CS · Sem 5</div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" role="presentation" aria-hidden="true"></div>
+
+    <!-- ── Main ─────────────────────────────────────────── -->
+    <main class="app-main">
+      <header class="app-header">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="app-sidebar">
+          <span class="material-icons-round" aria-hidden="true">menu</span>
+        </button>
+        <div style="flex:1; display:flex; align-items:center; gap:var(--space-3); margin-left:var(--space-3);">
+          <span class="badge badge-primary">Progress Report</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:var(--space-3);">
+          <button class="btn btn-ghost btn-sm" id="print-btn" aria-label="Print this report">
+            <span class="material-icons-round" style="font-size:16px" aria-hidden="true">print</span>
+            Print
+          </button>
+          <div class="user-avatar" style="cursor:pointer;" tabindex="0" role="button" aria-label="View profile">AS</div>
+        </div>
+      </header>
+
+      <div class="app-content">
+
+        <!-- ── Report Header Card ──────────────────────────── -->
+        <div class="report-header-card" role="region" aria-label="Quiz result summary">
+          <div class="report-header-glow" aria-hidden="true"></div>
+          <div class="report-meta">
+            <div class="report-quiz-name" id="report-quiz-name">Data Structures — AVL Trees</div>
+            <div class="report-meta-row">
+              <span class="badge badge-primary" id="report-subject">Data Structures</span>
+              <span class="badge badge-muted" id="report-date">30 Jul 2026</span>
+              <span class="badge badge-warning">Medium Difficulty</span>
+            </div>
+            <div style="display:flex; gap: var(--space-6); margin-top: var(--space-5);">
+              <div>
+                <div style="font-size: var(--text-2xl); font-weight: var(--fw-extrabold); color: var(--color-secondary);" id="report-correct-count">7/10</div>
+                <div style="font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em;">Correct</div>
+              </div>
+              <div>
+                <div style="font-size: var(--text-2xl); font-weight: var(--fw-extrabold); color: var(--color-warning);" id="report-time-taken">8m 42s</div>
+                <div style="font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em;">Time Taken</div>
+              </div>
+              <div>
+                <div style="font-size: var(--text-2xl); font-weight: var(--fw-extrabold); color: var(--color-primary-light);" id="report-rank-pct">Top 35%</div>
+                <div style="font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em;">Class Rank</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Score Ring (SVG) -->
+          <div class="score-ring-wrap" aria-label="Score: 70%">
+            <div class="score-ring-svg" role="img" aria-label="Score ring showing 70 percent">
+              <svg viewBox="0 0 100 100" width="120" height="120">
+                <circle class="score-ring-bg" cx="50" cy="50" r="45"/>
+                <circle class="score-ring-fill" id="score-ring-fill" cx="50" cy="50" r="45" stroke="#00D9A5"/>
+              </svg>
+              <div class="score-ring-text">
+                <span class="score-big gradient-text" id="score-pct-text">70%</span>
+                <span class="score-sub">Score</span>
+              </div>
+            </div>
+            <div style="text-align:center;">
+              <span class="badge badge-secondary" id="score-grade-badge">Good Job!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Action Bar ──────────────────────────────────── -->
+        <div class="report-actions" role="group" aria-label="Report actions">
+          <a href="quiz.html" class="btn btn-primary">
+            <span class="material-icons-round" aria-hidden="true">refresh</span>
+            Retake Quiz
+          </a>
+          <a href="chatbot.html" class="btn btn-outline">
+            <span class="material-icons-round" aria-hidden="true">smart_toy</span>
+            Ask AI About Weak Areas
+          </a>
+          <button class="btn btn-ghost" id="print-btn-2" aria-label="Download report as PDF">
+            <span class="material-icons-round" aria-hidden="true">download</span>
+            Download PDF
+          </button>
+        </div>
+
+        <!-- ── Charts Grid ─────────────────────────────────── -->
+        <div class="charts-grid">
+
+          <!-- Radar Chart: Subject Strengths -->
+          <div class="chart-card" style="animation-delay:100ms;" role="region" aria-label="Subject strengths radar chart">
+            <div class="chart-title">
+              <span class="material-icons-round icon" style="color: var(--color-primary);" aria-hidden="true">radar</span>
+              Subject Strengths Overview
+            </div>
+            <div class="chart-canvas-wrap" style="height: 280px;">
+              <canvas id="radar-chart" aria-label="Radar chart showing scores across subjects" role="img"></canvas>
+            </div>
+          </div>
+
+          <!-- Topic Bar Chart -->
+          <div class="chart-card" style="animation-delay:150ms;" role="region" aria-label="Topic scores bar chart">
+            <div class="chart-title">
+              <span class="material-icons-round icon" style="color: var(--color-secondary);" aria-hidden="true">bar_chart</span>
+              Topic-wise Scores
+            </div>
+            <div class="chart-canvas-wrap" style="height: 280px;">
+              <canvas id="topic-chart" aria-label="Bar chart showing scores by topic" role="img"></canvas>
+            </div>
+          </div>
+
+          <!-- Line Chart: Progress Over Time -->
+          <div class="chart-card full-width" style="animation-delay:200ms;" role="region" aria-label="Progress over time line chart">
+            <div class="chart-title">
+              <span class="material-icons-round icon" style="color: var(--color-warning);" aria-hidden="true">trending_up</span>
+              Progress Over Time (Last 6 Weeks)
+            </div>
+            <div class="chart-canvas-wrap" style="height: 240px;">
+              <canvas id="progress-chart" aria-label="Line chart showing subject progress over 6 weeks" role="img"></canvas>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ── Strengths & Weaknesses ──────────────────────── -->
+        <div class="feedback-grid" aria-label="Strengths and areas to improve">
+
+          <!-- Strengths -->
+          <div class="chart-card" role="region" aria-labelledby="strengths-heading">
+            <div class="feedback-section-title" id="strengths-heading">
+              <span aria-hidden="true">✅</span> Your Strengths
+            </div>
+            <div class="strength-list" id="strength-list" role="list" aria-label="Strengths">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Weaknesses -->
+          <div class="chart-card" role="region" aria-labelledby="weaknesses-heading">
+            <div class="feedback-section-title" id="weaknesses-heading">
+              <span aria-hidden="true">⚠️</span> Areas to Improve
+            </div>
+            <div class="weakness-list" id="weakness-list" role="list" aria-label="Areas for improvement">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ── AI Suggestions ──────────────────────────────── -->
+        <div class="ai-suggestions-card" role="region" aria-labelledby="ai-suggestions-heading">
+          <div class="ai-header">
+            <div class="ai-icon" aria-hidden="true">🤖</div>
+            <div>
+              <h2 id="ai-suggestions-heading" style="font-size: var(--text-base); font-weight: var(--fw-semibold); margin-bottom: 2px;">AI-Powered Recommendations</h2>
+              <p style="font-size: var(--text-xs); color: var(--text-muted);">Personalized study suggestions based on your quiz performance</p>
+            </div>
+          </div>
+          <div class="ai-suggestions-list" id="ai-suggestions-list" role="list" aria-label="AI study suggestions">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- ── All Questions Review ─────────────────────────── -->
+        <div class="chart-card" style="margin-bottom: var(--space-8);" role="region" aria-labelledby="review-heading">
+          <div class="card-header">
+            <h2 class="card-title" id="review-heading">
+              <span class="material-icons-round card-icon" style="color: var(--color-primary);" aria-hidden="true">fact_check</span>
+              Question-by-Question Review
+            </h2>
+            <span class="badge badge-muted">10 Questions</span>
+          </div>
+          <div id="questions-review" role="list" aria-label="All questions with answers">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    window.LearnXDatabaseState = {{ db_state | tojson | safe }};
+  </script>
+  <script src="../static/js/mock-data.js"></script>
+  <script src="../static/js/utils.js"></script>
+  <script src="../static/js/report.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LearnX AI Mentor — Get instant answers, explanations, and study help powered by AI with voice support.">
+  <title>AI Mentor — LearnX</title>
+  <link rel="stylesheet" href="../static/css/base.css">
+  <link rel="stylesheet" href="../static/css/components.css">
+  <link rel="stylesheet" href="../static/css/pages/chatbot.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- ── Sidebar ──────────────────────────────────────── -->
+    <aside class="app-sidebar" id="app-sidebar" role="navigation" aria-label="Student navigation">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo" aria-hidden="true">L</div>
+        <span class="sidebar-brand-text gradient-text">LearnX</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <span class="nav-section-label">Learning</span>
+        <a href="student-dashboard.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">dashboard</span>Dashboard
+        </a>
+        <a href="chatbot.html" class="nav-link active" aria-current="page">
+          <span class="material-icons-round nav-icon" aria-hidden="true">smart_toy</span>AI Mentor
+        </a>
+        <a href="quiz.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">quiz</span>Quiz & Practice
+        </a>
+        <a href="report.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">insights</span>My Progress
+        </a>
+        <span class="nav-section-label" style="margin-top: var(--space-4);">Resources</span>
+        <a href="#" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">library_books</span>Study Materials
+        </a>
+        <a href="#" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">assignment</span>Assignments
+          <span class="nav-badge">2</span>
+        </a>
+        <span class="nav-section-label" style="margin-top: var(--space-4);">Account</span>
+        <a href="#" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">person</span>Profile
+        </a>
+        <a href="index.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">logout</span>Log Out
+        </a>
+      </nav>
+      <div class="sidebar-user">
+        <div class="user-avatar" aria-hidden="true">AS</div>
+        <div class="user-info">
+          <div class="user-name">Arjun Sharma</div>
+          <div class="user-role">B.Tech CS · Sem 5</div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" role="presentation" aria-hidden="true"></div>
+
+    <!-- ── Main ─────────────────────────────────────────── -->
+    <main class="app-main" style="overflow: hidden;">
+      <!-- Header -->
+      <header class="app-header">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="app-sidebar">
+          <span class="material-icons-round" aria-hidden="true">menu</span>
+        </button>
+        <div style="flex:1;"></div>
+        <div style="display:flex; align-items:center; gap: var(--space-3);">
+          <button class="btn btn-ghost btn-sm" id="clear-chat-btn" aria-label="Clear conversation">
+            <span class="material-icons-round" style="font-size:16px" aria-hidden="true">delete_sweep</span>
+            Clear
+          </button>
+          <div class="user-avatar" style="cursor:pointer;" aria-label="View profile" tabindex="0" role="button">AS</div>
+        </div>
+      </header>
+
+      <!-- Chat Layout -->
+      <div class="chat-layout">
+
+        <!-- Chat Header Bar -->
+        <div class="chat-header-bar" role="banner" aria-label="AI Mentor details">
+          <div class="chat-agent-info">
+            <div class="agent-avatar" aria-hidden="true">
+              🤖
+              <div class="agent-status-dot" title="Online"></div>
+            </div>
+            <div>
+              <div class="agent-name">LearnX AI Mentor</div>
+              <div class="agent-desc">Powered by generative AI · Specialized in your syllabus</div>
+            </div>
+          </div>
+          <div class="chat-controls">
+            <div style="display:flex; align-items:center; gap: var(--space-2);">
+              <span style="font-size: var(--text-xs); color: var(--text-muted);">TTS</span>
+              <button class="btn btn-ghost btn-icon" id="tts-toggle-btn" aria-label="Toggle text-to-speech" aria-pressed="false" title="Toggle Text-to-Speech">
+                <span class="material-icons-round" id="tts-icon" aria-hidden="true">volume_off</span>
+              </button>
+            </div>
+            <button class="btn btn-outline btn-sm" id="new-chat-btn" aria-label="Start new conversation">
+              <span class="material-icons-round" style="font-size:16px" aria-hidden="true">add</span>
+              New Chat
+            </button>
+          </div>
+        </div>
+
+        <!-- Context chips -->
+        <div style="padding: var(--space-3) 0 0; width: 100%; max-width: 900px; margin: 0 auto; padding-left: var(--space-6); padding-right: var(--space-6);">
+          <div class="context-chips" aria-label="Current study context">
+            <span class="context-label">Context:</span>
+            <span class="chip" style="font-size: var(--text-xs); padding: 4px 12px; background: var(--bg-elevated); border: 1px solid var(--border-subtle);" aria-label="Current subject: Data Structures">
+              <span class="material-icons-round" style="font-size:14px; color: var(--color-primary);" aria-hidden="true">book</span>
+              Data Structures
+            </span>
+            <span class="chip" style="font-size: var(--text-xs); padding: 4px 12px; background: var(--bg-elevated); border: 1px solid var(--border-subtle);" aria-label="Current topic: AVL Trees">
+              <span class="material-icons-round" style="font-size:14px; color: var(--color-accent);" aria-hidden="true">account_tree</span>
+              AVL Trees
+            </span>
+            <span class="chip" style="font-size: var(--text-xs); padding: 4px 12px; background: var(--bg-elevated); border: 1px solid var(--border-subtle);" aria-label="Current semester: Semester 5">
+              <span class="material-icons-round" style="font-size:14px; color: var(--color-secondary);" aria-hidden="true">school</span>
+              Sem 5
+            </span>
+          </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="Conversation messages">
+          <!-- Welcome shown initially -->
+          <div class="chat-welcome" id="chat-welcome">
+            <div class="chat-welcome-icon" aria-hidden="true">🤖</div>
+            <h2>Hello, Arjun! 👋</h2>
+            <p>I'm your AI Mentor. Ask me anything about your subjects, request practice problems, or get a personalized study plan.</p>
+          </div>
+        </div>
+
+        <!-- Speech status -->
+        <div class="speech-status" id="speech-status" aria-live="assertive" aria-label="Speech recognition status">
+          <span class="material-icons-round animate-pulse" style="font-size:16px" aria-hidden="true">mic</span>
+          Listening… speak now
+        </div>
+
+
+
+        <!-- Input Area -->
+        <div class="chat-input-area">
+          <div class="chat-input-wrap" role="group" aria-label="Message input">
+            <textarea
+              id="chat-input"
+              class="chat-textarea"
+              placeholder="Ask me anything — concepts, problems, study plans…"
+              rows="1"
+              aria-label="Type your message"
+              aria-multiline="true"
+              aria-required="true"
+              maxlength="1000"
+            ></textarea>
+            <div class="chat-actions">
+              <button class="mic-btn" id="mic-btn" aria-label="Start voice input" aria-pressed="false" title="Voice input (Speech-to-Text)">
+                <span class="material-icons-round" id="mic-icon" aria-hidden="true">mic</span>
+              </button>
+              <button class="send-btn" id="send-btn" aria-label="Send message" title="Send">
+                <span class="material-icons-round" aria-hidden="true">send</span>
+              </button>
+            </div>
+          </div>
+          <div style="font-size: 10px; color: var(--text-muted); margin-top: var(--space-2); text-align:center;">
+            AI responses are generated for demonstration. Always verify with your course material.
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    window.LearnXDatabaseState = {{ db_state | tojson | safe }};
+  </script>
+  <script src="../static/js/mock-data.js"></script>
+  <script src="../static/js/crud-engine.js"></script>
+  <script src="../static/js/utils.js"></script>
+  <script src="../static/js/chatbot.js"></script>
+</body>
+</html>

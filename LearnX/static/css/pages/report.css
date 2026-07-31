@@ -1,0 +1,325 @@
+/* ============================================================
+   LearnX — Personalized Feedback / Report page styles
+   ============================================================ */
+
+/* ── Report Header Card ────────────────────────────────────── */
+.report-header-card {
+  background: linear-gradient(135deg, var(--bg-card), var(--bg-elevated));
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  margin-bottom: var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 400ms ease;
+}
+
+.report-header-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+}
+
+.report-header-glow {
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(108,99,255,0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.report-meta { flex: 1; min-width: 200px; }
+.report-quiz-name {
+  font-size: var(--text-2xl);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-2);
+}
+.report-meta-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* Score ring */
+.score-ring-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.score-ring-svg {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.score-ring-svg circle {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.score-ring-bg    { stroke: rgba(255,255,255,0.05); }
+.score-ring-fill  { stroke-dasharray: 283; stroke-dashoffset: 283; transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1); transform-origin: center; transform: rotate(-90deg); }
+
+.score-ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-big { font-size: var(--text-3xl); font-weight: var(--fw-black); line-height: 1; }
+.score-sub { font-size: var(--text-xs); color: var(--text-muted); }
+
+/* ── Charts Grid ───────────────────────────────────────────── */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  animation: fadeInUp 400ms ease both;
+}
+
+.chart-card.full-width {
+  grid-column: 1 / -1;
+}
+
+.chart-title {
+  font-size: var(--text-base);
+  font-weight: var(--fw-semibold);
+  margin-bottom: var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chart-title .icon {
+  font-size: 18px;
+}
+
+.chart-canvas-wrap {
+  position: relative;
+  width: 100%;
+}
+
+/* ── Topic Score Bars ──────────────────────────────────────── */
+.topic-score-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.topic-score-item {}
+
+.topic-score-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.topic-name {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+}
+
+.topic-score-val {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-bold);
+  font-family: var(--font-mono);
+}
+
+/* ── Strength / Weakness Cards ─────────────────────────────── */
+.feedback-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.feedback-section-title {
+  font-size: var(--text-base);
+  font-weight: var(--fw-semibold);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.strength-list, .weakness-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.strength-item {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: rgba(0, 217, 165, 0.06);
+  border: 1px solid rgba(0, 217, 165, 0.15);
+  border-radius: var(--radius-lg);
+  animation: fadeInUp 400ms ease both;
+}
+
+.weakness-item {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: rgba(245, 158, 11, 0.06);
+  border: 1px solid rgba(245, 158, 11, 0.15);
+  border-radius: var(--radius-lg);
+  animation: fadeInUp 400ms ease both;
+}
+
+.feedback-icon {
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.feedback-content { flex: 1; }
+
+.feedback-topic {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.feedback-desc {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  line-height: var(--lh-relaxed);
+}
+
+.feedback-resource {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  color: var(--color-primary-light);
+  margin-top: var(--space-2);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.feedback-resource:hover { text-decoration: underline; }
+
+/* ── AI Suggestions ────────────────────────────────────────── */
+.ai-suggestions-card {
+  background: linear-gradient(135deg, var(--bg-card), rgba(108,99,255,0.05));
+  border: 1px solid rgba(108,99,255,0.2);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+  animation: fadeInUp 400ms ease both;
+}
+
+.ai-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.ai-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: var(--shadow-glow-primary);
+  flex-shrink: 0;
+}
+
+.ai-suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ai-suggestion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+  animation: fadeInUp 350ms ease both;
+}
+
+.ai-suggestion-num {
+  width: 22px;
+  height: 22px;
+  background: var(--color-primary-glow);
+  border: 1px solid rgba(108,99,255,0.2);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xs);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary-light);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── Report Action Bar ─────────────────────────────────────── */
+.report-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-8);
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .charts-grid { grid-template-columns: 1fr; }
+  .chart-card.full-width { grid-column: 1; }
+  .feedback-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .report-header-card { flex-direction: column; }
+  .report-actions { flex-direction: column; }
+  .report-actions .btn { width: 100%; }
+}
+
+@media print {
+  .app-sidebar, .app-header, .sidebar-overlay, .report-actions { display: none !important; }
+  .app-main { margin-left: 0 !important; }
+  .app-content { padding: 0; }
+  body { background: white; color: #333; }
+  .card, .chart-card { border: 1px solid #ddd; }
+}

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LearnX Quiz — Timed adaptive quiz with instant feedback and detailed explanations.">
+  <title>Quiz &amp; Practice — LearnX</title>
+  <link rel="stylesheet" href="../static/css/base.css">
+  <link rel="stylesheet" href="../static/css/components.css">
+  <link rel="stylesheet" href="../static/css/pages/quiz.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- ── Sidebar ──────────────────────────────────────── -->
+    <aside class="app-sidebar" id="app-sidebar" role="navigation" aria-label="Student navigation">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo" aria-hidden="true">L</div>
+        <span class="sidebar-brand-text gradient-text">LearnX</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <span class="nav-section-label">Learning</span>
+        <a href="student-dashboard.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">dashboard</span>Dashboard
+        </a>
+        <a href="chatbot.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">smart_toy</span>AI Mentor
+        </a>
+        <a href="quiz.html" class="nav-link active" aria-current="page">
+          <span class="material-icons-round nav-icon" aria-hidden="true">quiz</span>Quiz &amp; Practice
+        </a>
+        <a href="report.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">insights</span>My Progress
+        </a>
+        <span class="nav-section-label" style="margin-top: var(--space-4);">Resources</span>
+        <a href="#" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">library_books</span>Study Materials
+        </a>
+        <a href="#" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">assignment</span>Assignments
+          <span class="nav-badge" aria-label="2 pending">2</span>
+        </a>
+        <span class="nav-section-label" style="margin-top: var(--space-4);">Account</span>
+        <a href="#" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">person</span>Profile
+        </a>
+        <a href="index.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">logout</span>Log Out
+        </a>
+      </nav>
+      <div class="sidebar-user">
+        <div class="user-avatar" aria-hidden="true">AS</div>
+        <div class="user-info">
+          <div class="user-name">Arjun Sharma</div>
+          <div class="user-role">B.Tech CS · Sem 5</div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" role="presentation" aria-hidden="true"></div>
+
+    <!-- ── Main ─────────────────────────────────────────── -->
+    <main class="app-main">
+      <header class="app-header">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="app-sidebar">
+          <span class="material-icons-round" aria-hidden="true">menu</span>
+        </button>
+        <div style="flex:1; display:flex; align-items:center; gap: var(--space-3); margin-left: var(--space-3);">
+          <span class="badge badge-primary" id="quiz-header-badge">Quiz &amp; Practice</span>
+        </div>
+        <div style="display:flex; align-items:center; gap: var(--space-3);">
+          <div class="user-avatar" style="cursor:pointer;" tabindex="0" role="button" aria-label="View profile">AS</div>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="quiz-layout">
+
+          <!-- ── Start Screen ─────────────────────────────── -->
+          <div id="start-screen" class="card animate-fade-in">
+            <div class="quiz-start-screen">
+              <div class="quiz-start-icon" aria-hidden="true">🧠</div>
+              <div>
+                <h1 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">Data Structures — AVL Trees</h1>
+                <p style="color: var(--text-muted);">Test your understanding of AVL trees, rotations, and complexity analysis</p>
+              </div>
+              <div class="quiz-info-grid" role="list" aria-label="Quiz details">
+                <div class="quiz-info-item" role="listitem">
+                  <div class="quiz-info-label">Questions</div>
+                  <div class="quiz-info-val">10</div>
+                </div>
+                <div class="quiz-info-item" role="listitem">
+                  <div class="quiz-info-label">Time Limit</div>
+                  <div class="quiz-info-val">10:00</div>
+                </div>
+                <div class="quiz-info-item" role="listitem">
+                  <div class="quiz-info-label">Difficulty</div>
+                  <div class="quiz-info-val">Medium</div>
+                </div>
+              </div>
+              <div style="display:flex; gap: var(--space-3); flex-wrap: wrap; justify-content: center;">
+                <button class="btn btn-primary btn-lg" id="start-quiz-btn" aria-label="Start quiz">
+                  <span class="material-icons-round" aria-hidden="true">play_arrow</span>
+                  Start Quiz
+                </button>
+                <a href="student-dashboard.html" class="btn btn-ghost btn-lg" aria-label="Back to dashboard">
+                  <span class="material-icons-round" aria-hidden="true">arrow_back</span>
+                  Dashboard
+                </a>
+              </div>
+              <div style="display:flex; align-items:center; gap: var(--space-2); flex-wrap: wrap; justify-content: center;">
+                <span class="badge badge-muted">📚 Data Structures</span>
+                <span class="badge badge-warning">⚡ Medium</span>
+                <span class="badge badge-primary">🎯 Recommended for you</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Quiz Area (hidden until start) ───────────── -->
+          <div id="quiz-area" style="display:none;" aria-live="polite">
+
+            <!-- Top bar with timer -->
+            <div class="quiz-top-bar" role="region" aria-label="Quiz progress">
+              <div class="quiz-meta">
+                <div class="quiz-title-text">Data Structures — AVL Trees</div>
+                <div class="quiz-subject-text">10 Questions · Medium Difficulty</div>
+              </div>
+
+              <div class="quiz-timer" id="quiz-timer" role="timer" aria-live="assertive" aria-label="Time remaining">
+                <span class="material-icons-round timer-icon" aria-hidden="true">timer</span>
+                <span class="timer-display" id="timer-display">10:00</span>
+              </div>
+
+              <div class="quiz-counter">
+                <div class="quiz-counter-num" id="q-counter" aria-label="Question 1 of 10">1 / 10</div>
+                <div class="quiz-counter-label">Question</div>
+              </div>
+            </div>
+
+            <!-- Question dots progress -->
+            <div class="quiz-progress-track" id="q-track" role="list" aria-label="Questions progress">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Question Card -->
+            <div class="question-card" id="question-card" role="region" aria-labelledby="question-text">
+              <div class="question-num-badge">
+                <span class="question-num" id="question-num" aria-label="Question number">Q1</span>
+                <span class="badge badge-warning" id="question-topic">AVL Properties</span>
+              </div>
+              <p class="question-text" id="question-text"></p>
+
+              <div class="options-list" id="options-list" role="radiogroup" aria-label="Answer options">
+                <!-- Rendered by JS -->
+              </div>
+
+              <!-- Explanation (shown after answer) -->
+              <div class="explanation-box" id="explanation-box" role="region" aria-label="Explanation" aria-live="polite">
+                <div class="explanation-label">
+                  <span class="material-icons-round" style="font-size:16px" aria-hidden="true">lightbulb</span>
+                  Explanation
+                </div>
+                <p class="explanation-text" id="explanation-text"></p>
+              </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="quiz-nav">
+              <div class="quiz-nav-group">
+                <button class="btn btn-ghost" id="prev-btn" aria-label="Previous question" disabled>
+                  <span class="material-icons-round" aria-hidden="true">arrow_back</span>
+                  Previous
+                </button>
+                <button class="btn btn-outline" id="skip-btn" aria-label="Skip this question">
+                  <span class="material-icons-round" aria-hidden="true">skip_next</span>
+                  Skip
+                </button>
+              </div>
+              <div class="quiz-nav-group">
+                <button class="btn btn-secondary" id="check-btn" aria-label="Check answer" disabled>
+                  <span class="material-icons-round" aria-hidden="true">check</span>
+                  Check
+                </button>
+                <button class="btn btn-primary" id="next-btn" aria-label="Next question" style="display:none;">
+                  Next
+                  <span class="material-icons-round" aria-hidden="true">arrow_forward</span>
+                </button>
+                <button class="btn btn-primary" id="submit-btn" aria-label="Submit quiz" style="display:none;">
+                  <span class="material-icons-round" aria-hidden="true">done_all</span>
+                  Submit Quiz
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /.quiz-layout -->
+      </div><!-- /.app-content -->
+    </main>
+  </div>
+
+  <!-- ── Results Modal ──────────────────────────────────── -->
+  <div class="modal-overlay" id="results-modal" role="dialog" aria-modal="true" aria-labelledby="results-heading">
+    <div class="modal" style="max-width: 520px;">
+      <div class="results-modal-inner">
+        <h2 id="results-heading" style="margin-bottom: var(--space-2);">Quiz Complete! 🎉</h2>
+        <p style="color: var(--text-muted); margin-bottom: var(--space-6);">Here's how you performed on Data Structures — AVL Trees</p>
+
+        <!-- Score Ring -->
+        <div class="result-score-ring" id="score-ring" aria-label="Score display">
+          <div class="result-score-num" id="result-score-num">—</div>
+          <div class="result-score-pct" id="result-score-pct">—</div>
+        </div>
+
+        <!-- Score grade message -->
+        <div id="grade-message" style="margin-bottom: var(--space-4);"></div>
+
+        <!-- Stats row -->
+        <div class="result-stats-row" role="list" aria-label="Quiz statistics">
+          <div class="result-stat-item" role="listitem">
+            <div class="result-stat-val" id="result-correct" style="color: var(--color-secondary);">—</div>
+            <div class="result-stat-label">Correct</div>
+          </div>
+          <div class="result-stat-item" role="listitem">
+            <div class="result-stat-val" id="result-incorrect" style="color: var(--color-accent);">—</div>
+            <div class="result-stat-label">Incorrect</div>
+          </div>
+          <div class="result-stat-item" role="listitem">
+            <div class="result-stat-val" id="result-time" style="color: var(--color-warning);">—</div>
+            <div class="result-stat-label">Time Used</div>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div style="display:flex; flex-direction:column; gap: var(--space-3);">
+          <a href="report.html" class="btn btn-primary btn-lg w-full" id="view-report-btn" aria-label="View detailed report">
+            <span class="material-icons-round" aria-hidden="true">insights</span>
+            View Detailed Report
+          </a>
+          <button class="btn btn-outline w-full" id="retake-btn" aria-label="Retake quiz">
+            <span class="material-icons-round" aria-hidden="true">refresh</span>
+            Retake Quiz
+          </button>
+          <a href="student-dashboard.html" class="btn btn-ghost w-full" aria-label="Back to dashboard">
+            <span class="material-icons-round" aria-hidden="true">dashboard</span>
+            Back to Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.LearnXDatabaseState = {{ db_state | tojson | safe }};
+  </script>
+  <script src="../static/js/mock-data.js"></script>
+  <script src="../static/js/utils.js"></script>
+  <script src="../static/js/quiz.js"></script>
+</body>
+</html>

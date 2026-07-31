@@ -1,0 +1,191 @@
+/* ============================================================
+   LearnX — Faculty Dashboard page styles
+   ============================================================ */
+
+/* ── Faculty Layout ────────────────────────────────────────── */
+.faculty-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: var(--space-6);
+}
+
+.stat-card-item {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.faculty-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.faculty-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ── Alert Banner for At-Risk Students ─────────────────────── */
+.at-risk-banner {
+  background: rgba(255, 107, 107, 0.08);
+  border: 1px solid rgba(255, 107, 107, 0.25);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  animation: fadeInUp 400ms ease;
+}
+
+.at-risk-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.at-risk-icon {
+  width: 42px;
+  height: 42px;
+  background: var(--color-accent-glow);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.at-risk-title {
+  font-size: var(--text-base);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-light);
+}
+
+.at-risk-sub {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ── At Risk Students Cards ────────────────────────────────── */
+.at-risk-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.at-risk-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  gap: var(--space-4);
+  transition: all var(--transition-fast);
+}
+
+.at-risk-card:hover {
+  background: var(--bg-hover);
+  border-color: rgba(255, 107, 107, 0.3);
+}
+
+.at-risk-student-name {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.at-risk-details {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.at-risk-score {
+  font-size: var(--text-lg);
+  font-weight: var(--fw-extrabold);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+}
+
+/* ── Assignment Tracker Table Custom ───────────────────────── */
+.assignment-status-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.submission-bar-wrap {
+  width: 80px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.submission-bar {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+/* ── Class Overview Chart ──────────────────────────────────── */
+.chart-container-faculty {
+  height: 240px;
+  position: relative;
+}
+
+/* ── Quick Grade Panel ─────────────────────────────────────── */
+.submission-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.submission-feed-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  gap: var(--space-3);
+}
+
+.sub-student {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+}
+
+.sub-task {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ── Create Assignment Modal / Form ────────────────────────── */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .faculty-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .at-risk-banner { flex-direction: column; align-items: flex-start; }
+  .form-row { grid-template-columns: 1fr; }
+}

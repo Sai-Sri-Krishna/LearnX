@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LearnX Faculty Command Center — Track assignments, monitor class performance, and identify at-risk students.">
+  <title>Faculty Dashboard — LearnX</title>
+  <link rel="stylesheet" href="../static/css/base.css">
+  <link rel="stylesheet" href="../static/css/components.css">
+  <link rel="stylesheet" href="../static/css/pages/faculty-dashboard.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- ── Sidebar ──────────────────────────────────────── -->
+    <aside class="app-sidebar" id="app-sidebar" role="navigation" aria-label="Faculty navigation">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo" style="background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));" aria-hidden="true">L</div>
+        <span class="sidebar-brand-text gradient-text">LearnX</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <span class="nav-section-label">Faculty Portal</span>
+        <a href="faculty-dashboard.html" class="nav-link active" aria-current="page">
+          <span class="material-icons-round nav-icon" aria-hidden="true">dashboard</span>Class Overview
+        </a>
+        <a href="#assignment-tracker-heading" class="nav-link" id="assignments-nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">assignment</span>Assignments
+          <span class="nav-badge badge-warning" aria-label="5 active">5</span>
+        </a>
+        <a href="#at-risk-panel-heading" class="nav-link" id="at-risk-nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">warning</span>At-Risk Students
+          <span class="nav-badge" style="background: var(--color-accent);" aria-label="4 students at risk">4</span>
+        </a>
+        <a href="profile.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">person</span>Profile &amp; Settings
+        </a>
+        <a href="index.html" class="nav-link" id="logout-btn">
+          <span class="material-icons-round nav-icon" aria-hidden="true">logout</span>Log Out
+        </a>
+      </nav>
+      <a href="profile.html" class="sidebar-user" style="text-decoration:none;">
+        <div class="user-avatar" id="faculty-sidebar-avatar" style="background: linear-gradient(135deg, var(--color-secondary-dark), var(--color-primary-dark));" aria-hidden="true">PM</div>
+        <div class="user-info">
+          <div class="user-name" id="faculty-sidebar-name">Dr. Priya Menon</div>
+          <div class="user-role" id="faculty-sidebar-role">Prof. CS · 142 Students</div>
+        </div>
+      </a>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" role="presentation" aria-hidden="true"></div>
+
+    <!-- ── Main ─────────────────────────────────────────── -->
+    <main class="app-main">
+      <header class="app-header">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="app-sidebar">
+          <span class="material-icons-round" aria-hidden="true">menu</span>
+        </button>
+        <div style="flex:1; display:flex; align-items:center; gap:var(--space-3); margin-left:var(--space-3);">
+          <span class="badge badge-secondary">Faculty Command Center</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:var(--space-3);">
+          <button class="btn btn-primary btn-sm" id="create-assignment-btn" aria-label="Create new assignment">
+            <span class="material-icons-round" aria-hidden="true">add</span>
+            New Assignment
+          </button>
+          <a href="profile.html" class="user-avatar" id="faculty-header-avatar" style="cursor:pointer; text-decoration:none;" aria-label="View profile">PM</a>
+        </div>
+      </header>
+
+      <div class="app-content">
+
+        <!-- Welcome Banner -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-6); flex-wrap: wrap; gap: var(--space-4);">
+          <div>
+            <h1 style="font-size: var(--text-2xl); margin-bottom: 4px;">Faculty Command Center 👩‍🏫</h1>
+            <p style="color: var(--text-muted); font-size: var(--text-sm);" id="faculty-welcome-sub">Managing 142 students across 3 active courses</p>
+          </div>
+          <div style="display:flex; gap: var(--space-3);">
+            <div class="stat-card-item" style="padding: var(--space-3) var(--space-5); min-width: 140px;">
+              <div style="font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase;">Active Students</div>
+              <div style="font-size: var(--text-2xl); font-weight: var(--fw-extrabold); color: var(--color-primary-light);">142</div>
+            </div>
+            <div class="stat-card-item" style="padding: var(--space-3) var(--space-5); min-width: 140px;">
+              <div style="font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase;">Avg Class Score</div>
+              <div style="font-size: var(--text-2xl); font-weight: var(--fw-extrabold); color: var(--color-secondary);">68%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- At-Risk Alert Banner -->
+        <div class="at-risk-banner" id="at-risk-banner" role="alert" aria-live="polite">
+          <div class="at-risk-info">
+            <div class="at-risk-icon" aria-hidden="true">
+              <span class="material-icons-round">warning</span>
+            </div>
+            <div>
+              <div class="at-risk-title">4 Students Require Attention</div>
+              <div class="at-risk-sub">Low engagement or failing quiz scores detected in the last 7 days</div>
+            </div>
+          </div>
+          <button class="btn btn-danger btn-sm" id="view-at-risk-btn" aria-label="View at-risk students list">
+            Review Students →
+          </button>
+        </div>
+
+        <!-- Faculty Grid -->
+        <div class="faculty-grid" style="margin-top: var(--space-6);">
+
+          <!-- Main Column -->
+          <div class="faculty-main-col">
+
+            <!-- Assignment Tracker -->
+            <section class="card animate-fade-in-up" aria-labelledby="assignment-tracker-heading">
+              <div class="card-header">
+                <h2 class="card-title" id="assignment-tracker-heading">
+                  <span class="material-icons-round card-icon" style="color: var(--color-primary);" aria-hidden="true">assignment</span>
+                  Assignment Tracker
+                </h2>
+                <button class="btn btn-ghost btn-sm" id="new-assignment-btn-2" aria-label="Create new assignment">
+                  <span class="material-icons-round" style="font-size:16px" aria-hidden="true">add</span>
+                  Add Assignment
+                </button>
+              </div>
+
+              <div class="table-wrap">
+                <table aria-label="Assignment status table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Assignment Title</th>
+                      <th scope="col">Subject</th>
+                      <th scope="col">Due Date</th>
+                      <th scope="col">Submissions</th>
+                      <th scope="col">Graded</th>
+                      <th scope="col">Avg Score</th>
+                      <th scope="col">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="assignment-table-body">
+                    <!-- Rendered by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Class Progress Charts Grid -->
+            <div class="grid-2" style="gap: var(--space-5);">
+
+              <!-- Class Average Comparison -->
+              <div class="card animate-fade-in-up" style="animation-delay: 100ms;" role="region" aria-labelledby="class-avg-heading">
+                <div class="card-header">
+                  <h2 class="card-title" id="class-avg-heading" style="font-size: var(--text-base);">
+                    <span class="material-icons-round card-icon" style="color: var(--color-secondary);" aria-hidden="true">bar_chart</span>
+                    Subject-wise Performance
+                  </h2>
+                </div>
+                <div class="chart-container-faculty">
+                  <canvas id="class-progress-chart" aria-label="Bar chart comparing class average vs top performers" role="img"></canvas>
+                </div>
+              </div>
+
+              <!-- Weekly Student Engagement -->
+              <div class="card animate-fade-in-up" style="animation-delay: 150ms;" role="region" aria-labelledby="engagement-heading">
+                <div class="card-header">
+                  <h2 class="card-title" id="engagement-heading" style="font-size: var(--text-base);">
+                    <span class="material-icons-round card-icon" style="color: var(--color-warning);" aria-hidden="true">show_chart</span>
+                    Weekly Class Engagement
+                  </h2>
+                </div>
+                <div class="chart-container-faculty">
+                  <canvas id="weekly-engagement-chart" aria-label="Line chart showing daily active students this week" role="img"></canvas>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Side Column -->
+          <div class="faculty-side-col">
+
+            <!-- At-Risk Students Panel -->
+            <section class="card animate-fade-in-up" style="animation-delay: 200ms;" aria-labelledby="at-risk-panel-heading">
+              <div class="card-header">
+                <h2 class="card-title" id="at-risk-panel-heading">
+                  <span class="material-icons-round card-icon" style="color: var(--color-accent);" aria-hidden="true">error_outline</span>
+                  At-Risk Alerts
+                </h2>
+                <span class="badge badge-accent">4 Students</span>
+              </div>
+              <div class="at-risk-list" id="at-risk-list" role="list" aria-label="At-risk students feed">
+                <!-- Rendered by JS -->
+              </div>
+            </section>
+
+            <!-- Recent Submissions Feed -->
+            <section class="card animate-fade-in-up" style="animation-delay: 250ms;" aria-labelledby="recent-sub-heading">
+              <div class="card-header">
+                <h2 class="card-title" id="recent-sub-heading">
+                  <span class="material-icons-round card-icon" style="color: var(--color-primary-light);" aria-hidden="true">history</span>
+                  Recent Submissions
+                </h2>
+              </div>
+              <div class="submission-feed" id="submission-feed" role="feed" aria-label="Recent student submissions feed">
+                <!-- Rendered by JS -->
+              </div>
+            </section>
+
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ── Create Assignment Modal ──────────────────────────── -->
+  <div class="modal-overlay" id="assignment-modal" role="dialog" aria-modal="true" aria-labelledby="modal-assignment-title">
+    <div class="modal">
+      <button class="modal-close" id="modal-close-btn" aria-label="Close modal">×</button>
+      <h2 id="modal-assignment-title" style="margin-bottom: var(--space-2);">Create New Assignment</h2>
+      <p style="color: var(--text-muted); font-size: var(--text-sm); margin-bottom: var(--space-6);">Publish an assignment or quiz to your students.</p>
+
+      <form id="create-assignment-form" class="auth-form" novalidate aria-label="Create assignment form">
+        <div class="form-group">
+          <label for="asgn-title" class="form-label">Assignment Title</label>
+          <input type="text" id="asgn-title" class="form-input" placeholder="e.g. Graph Algorithms Problem Set" required aria-required="true">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="asgn-subject" class="form-label">Subject</label>
+            <select id="asgn-subject" class="form-select" required aria-required="true">
+              <option value="Data Structures">Data Structures</option>
+              <option value="Algorithms">Algorithms</option>
+              <option value="Database Systems">Database Systems</option>
+              <option value="Operating Systems">Operating Systems</option>
+              <option value="Computer Networks">Computer Networks</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="asgn-duedate" class="form-label">Due Date</label>
+            <input type="date" id="asgn-duedate" class="form-input" required aria-required="true">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="asgn-desc" class="form-label">Instructions / Description</label>
+          <textarea id="asgn-desc" class="form-textarea" placeholder="Detail the instructions or requirements..." rows="3"></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap: var(--space-3); margin-top: var(--space-4);">
+          <button type="button" class="btn btn-ghost" id="modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="publish-asgn-btn">
+            <span class="material-icons-round" aria-hidden="true">publish</span>
+            Publish Assignment
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    window.LearnXDatabaseState = {{ db_state | tojson | safe }};
+  </script>
+  <script src="../static/js/mock-data.js"></script>
+  <script src="../static/js/utils.js"></script>
+  <script src="../static/js/crud-engine.js"></script>
+  <script src="../static/js/faculty-dashboard.js"></script>
+</body>
+</html>

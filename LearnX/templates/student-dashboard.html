@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LearnX Student Dashboard — Your personalized learning hub.">
+  <title>Dashboard — LearnX</title>
+  <link rel="stylesheet" href="../static/css/base.css">
+  <link rel="stylesheet" href="../static/css/components.css">
+  <link rel="stylesheet" href="../static/css/pages/student-dashboard.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- ── Sidebar ──────────────────────────────────────── -->
+    <aside class="app-sidebar" id="app-sidebar" role="navigation" aria-label="Student navigation">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo" aria-hidden="true">L</div>
+        <span class="sidebar-brand-text gradient-text">LearnX</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <span class="nav-section-label">Learning</span>
+        <a href="student-dashboard.html" class="nav-link active" aria-current="page">
+          <span class="material-icons-round nav-icon" aria-hidden="true">dashboard</span>
+          Dashboard
+        </a>
+        <a href="chatbot.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">smart_toy</span>
+          AI Mentor
+        </a>
+        <a href="quiz.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">quiz</span>
+          Quiz &amp; Practice
+        </a>
+        <a href="report.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">insights</span>
+          My Progress
+        </a>
+
+        <span class="nav-section-label" style="margin-top: var(--space-4);">Account</span>
+        <a href="profile.html" class="nav-link">
+          <span class="material-icons-round nav-icon" aria-hidden="true">person</span>
+          Profile &amp; Settings
+        </a>
+        <a href="index.html" class="nav-link" id="logout-btn">
+          <span class="material-icons-round nav-icon" aria-hidden="true">logout</span>
+          Log Out
+        </a>
+      </nav>
+
+      <a href="profile.html" class="sidebar-user" style="text-decoration:none;">
+        <div class="user-avatar" id="sidebar-avatar-text" aria-hidden="true">AS</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">Arjun Sharma</div>
+          <div class="user-role" id="sidebar-user-role">B.Tech CS · Sem 5</div>
+        </div>
+      </a>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" role="presentation" aria-hidden="true"></div>
+
+    <!-- ── Main ─────────────────────────────────────────── -->
+    <main class="app-main">
+      <header class="app-header">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="app-sidebar">
+          <span class="material-icons-round" aria-hidden="true">menu</span>
+        </button>
+        <div style="flex:1; display:flex; align-items:center; gap: var(--space-3);">
+          <span class="badge badge-primary" id="header-date"></span>
+        </div>
+        <div style="display:flex; align-items:center; gap: var(--space-3);">
+          <a href="profile.html" class="user-avatar" id="header-avatar-btn" style="text-decoration:none; cursor:pointer;" aria-label="View Profile">AS</a>
+        </div>
+      </header>
+
+      <div class="app-content">
+
+        <!-- Welcome -->
+        <div class="dashboard-welcome animate-fade-in-up">
+          <div class="welcome-text">
+            <h1>Good morning, <span class="gradient-text" id="welcome-name">Arjun</span> 👋</h1>
+            <div class="welcome-date" id="welcome-date"></div>
+          </div>
+          <div class="xp-badge" role="status" aria-label="Experience points">
+            <span class="material-icons-round" style="color: var(--color-warning); font-size:22px" aria-hidden="true">bolt</span>
+            <div>
+              <div class="xp-val" id="xp-counter">0</div>
+              <div class="xp-label">Total XP</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="stats-row animate-fade-in-up" style="animation-delay:100ms" role="list" aria-label="Quick statistics">
+          <div class="stat-card-item" role="listitem">
+            <div class="stat-top">
+              <div>
+                <div class="stat-num" id="stat-streak" style="color: #FF6B35;">0</div>
+                <div class="stat-card-label">Day Streak 🔥</div>
+              </div>
+              <div class="stat-icon-bg" style="background: rgba(255,107,53,0.1);" aria-hidden="true">🔥</div>
+            </div>
+            <div class="stat-delta up">↑ 3 days this week</div>
+          </div>
+          <div class="stat-card-item" role="listitem">
+            <div class="stat-top">
+              <div>
+                <div class="stat-num" id="stat-completed" style="color: var(--color-secondary);">0</div>
+                <div class="stat-card-label">Topics Completed</div>
+              </div>
+              <div class="stat-icon-bg" style="background: var(--color-secondary-glow);" aria-hidden="true">
+                <span class="material-icons-round" style="color: var(--color-secondary); font-size:20px" aria-hidden="true">check_circle</span>
+              </div>
+            </div>
+            <div class="stat-delta up">↑ 5 since last week</div>
+          </div>
+          <div class="stat-card-item" role="listitem">
+            <div class="stat-top">
+              <div>
+                <div class="stat-num" id="stat-rank" style="color: var(--color-warning);">#0</div>
+                <div class="stat-card-label">Class Rank</div>
+              </div>
+              <div class="stat-icon-bg" style="background: rgba(245,158,11,0.1);" aria-hidden="true">
+                <span class="material-icons-round" style="color: var(--color-warning); font-size:20px" aria-hidden="true">emoji_events</span>
+              </div>
+            </div>
+            <div class="stat-delta up">↑ 2 spots up</div>
+          </div>
+          <div class="stat-card-item" role="listitem">
+            <div class="stat-top">
+              <div>
+                <div class="stat-num" id="stat-exams" style="color: var(--color-accent);">0</div>
+                <div class="stat-card-label">Exams This Month</div>
+              </div>
+              <div class="stat-icon-bg" style="background: var(--color-accent-glow);" aria-hidden="true">
+                <span class="material-icons-round" style="color: var(--color-accent); font-size:20px" aria-hidden="true">event</span>
+              </div>
+            </div>
+            <div class="stat-delta down">Next in 5 days</div>
+          </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="dashboard-grid" style="margin-top: var(--space-6);">
+
+          <!-- Left Column -->
+          <div class="dashboard-left">
+
+            <!-- Today's Study Plan (With CRUD Operations) -->
+            <section class="card animate-fade-in-up" style="animation-delay:150ms" aria-labelledby="study-plan-heading">
+              <div class="card-header">
+                <h2 class="card-title" id="study-plan-heading">
+                  <span class="material-icons-round card-icon" style="color: var(--color-primary);" aria-hidden="true">today</span>
+                  Today's Study Plan
+                </h2>
+                <button class="btn btn-primary btn-sm" id="add-study-item-btn" aria-label="Add Task to Study Plan">
+                  <span class="material-icons-round" style="font-size:16px" aria-hidden="true">add</span>
+                  Add Task (CRUD Create)
+                </button>
+              </div>
+              <div class="study-plan-list" id="study-plan-list" role="list" aria-label="Today's study schedule">
+                <!-- Rendered by JS -->
+              </div>
+            </section>
+
+            <!-- Subject Progress -->
+            <section class="card animate-fade-in-up" style="animation-delay:200ms" aria-labelledby="progress-heading">
+              <div class="card-header">
+                <h2 class="card-title" id="progress-heading">
+                  <span class="material-icons-round card-icon" style="color: var(--color-secondary);" aria-hidden="true">trending_up</span>
+                  Subject Progress
+                </h2>
+                <a href="report.html" class="btn btn-ghost btn-sm">View Report →</a>
+              </div>
+              <div class="progress-list" id="progress-list" role="list" aria-label="Subject progress">
+                <!-- Rendered by JS -->
+              </div>
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="card animate-fade-in-up" style="animation-delay:250ms" aria-labelledby="activity-heading">
+              <div class="card-header">
+                <h2 class="card-title" id="activity-heading">
+                  <span class="material-icons-round card-icon" style="color: var(--color-warning);" aria-hidden="true">history</span>
+                  Recent Activity
+                </h2>
+              </div>
+              <div class="activity-list" id="activity-list" role="feed" aria-label="Recent activity feed">
+                <!-- Rendered by JS -->
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column -->
+          <div class="dashboard-right">
+
+            <!-- Quick Actions -->
+            <section class="card animate-fade-in-up" style="animation-delay:200ms" aria-labelledby="quick-actions-heading">
+              <h2 class="card-title" id="quick-actions-heading" style="margin-bottom: var(--space-4);">
+                <span class="material-icons-round card-icon" style="color: var(--color-primary);" aria-hidden="true">apps</span>
+                Quick Actions
+              </h2>
+              <div class="quick-actions" role="list">
+                <a href="quiz.html" class="quick-action-btn" role="listitem">
+                  <div class="quick-action-icon" style="background: var(--color-primary-glow);" aria-hidden="true">
+                    <span class="material-icons-round" style="color: var(--color-primary);" aria-hidden="true">quiz</span>
+                  </div>
+                  <span class="quick-action-label">Take Quiz</span>
+                </a>
+                <a href="chatbot.html" class="quick-action-btn" role="listitem">
+                  <div class="quick-action-icon" style="background: var(--color-secondary-glow);" aria-hidden="true">
+                    <span class="material-icons-round" style="color: var(--color-secondary);" aria-hidden="true">smart_toy</span>
+                  </div>
+                  <span class="quick-action-label">Ask AI</span>
+                </a>
+                <a href="report.html" class="quick-action-btn" role="listitem">
+                  <div class="quick-action-icon" style="background: rgba(245,158,11,0.1);" aria-hidden="true">
+                    <span class="material-icons-round" style="color: var(--color-warning);" aria-hidden="true">bar_chart</span>
+                  </div>
+                  <span class="quick-action-label">My Report</span>
+                </a>
+                <a href="profile.html" class="quick-action-btn" role="listitem">
+                  <div class="quick-action-icon" style="background: rgba(255,107,107,0.1);" aria-hidden="true">
+                    <span class="material-icons-round" style="color: var(--color-accent);" aria-hidden="true">person</span>
+                  </div>
+                  <span class="quick-action-label">My Profile</span>
+                </a>
+              </div>
+            </section>
+
+            <!-- Upcoming Exams -->
+            <section class="card animate-fade-in-up" style="animation-delay:250ms" aria-labelledby="exams-heading">
+              <div class="card-header">
+                <h2 class="card-title" id="exams-heading">
+                  <span class="material-icons-round card-icon" style="color: var(--color-accent);" aria-hidden="true">event</span>
+                  Upcoming Exams
+                </h2>
+              </div>
+              <div class="exam-cards" id="exam-list" role="list" aria-label="Upcoming exams">
+                <!-- Rendered by JS -->
+              </div>
+            </section>
+
+            <!-- Study Resources -->
+            <section class="card animate-fade-in-up" style="animation-delay:275ms" aria-labelledby="resources-heading">
+              <div class="card-header">
+                <h2 class="card-title" id="resources-heading">
+                  <span class="material-icons-round card-icon" style="color: var(--color-info);" aria-hidden="true">library_books</span>
+                  Study Resources
+                </h2>
+                <a href="#" class="btn btn-ghost btn-sm">View All →</a>
+              </div>
+              <div class="resource-list" id="resource-list" role="list" aria-label="Study resources" style="display:flex; flex-direction:column; gap: var(--space-3);">
+                <!-- Rendered by JS -->
+              </div>
+            </section>
+
+            <!-- Streak Calendar -->
+            <section class="card animate-fade-in-up" style="animation-delay:300ms" aria-labelledby="streak-heading">
+              <h2 class="card-title" id="streak-heading" style="margin-bottom: var(--space-4);">
+                <span class="material-icons-round card-icon" style="color: #FF6B35;" aria-hidden="true">local_fire_department</span>
+                Study Streak
+              </h2>
+              <div class="streak-header-area" aria-label="Current streak information">
+                <div class="streak-flame" aria-hidden="true">🔥</div>
+                <div>
+                  <div class="streak-count" id="streak-count">14</div>
+                  <div class="streak-label">Day Streak</div>
+                  <div class="streak-meta" id="streak-meta">Longest: 21 days</div>
+                </div>
+              </div>
+              <div class="streak-grid" id="streak-grid" role="list" aria-label="Study activity calendar this month">
+                <!-- Rendered by JS -->
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ── Add Study Task Modal (CRUD Create) ──────────────── -->
+  <div class="modal-overlay" id="add-study-modal" role="dialog" aria-modal="true" aria-labelledby="modal-task-title">
+    <div class="modal">
+      <button class="modal-close" id="modal-task-close">×</button>
+      <h2 id="modal-task-title" style="margin-bottom: var(--space-2);">Add Study Task</h2>
+      <p style="color: var(--text-muted); font-size: var(--text-sm); margin-bottom: var(--space-6);">Create a new task in your personalized study plan.</p>
+
+      <form id="add-task-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="task-topic" class="form-label">Topic / Task Title</label>
+          <input type="text" id="task-topic" class="form-input" placeholder="e.g. Graph Traversal Algorithms" required>
+        </div>
+
+        <div class="form-row" style="display:grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+          <div class="form-group">
+            <label for="task-subject" class="form-label">Subject</label>
+            <input type="text" id="task-subject" class="form-input" placeholder="e.g. Algorithms" required>
+          </div>
+          <div class="form-group">
+            <label for="task-time" class="form-label">Time</label>
+            <input type="text" id="task-time" class="form-input" placeholder="e.g. 05:00 PM" required>
+          </div>
+        </div>
+
+        <div class="form-row" style="display:grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+          <div class="form-group">
+            <label for="task-duration" class="form-label">Duration (mins)</label>
+            <input type="number" id="task-duration" class="form-input" value="60" min="15" step="15" required>
+          </div>
+          <div class="form-group">
+            <label for="task-color" class="form-label">Accent Color</label>
+            <input type="color" id="task-color" class="form-input" value="#6C63FF" style="height:42px; padding:2px;">
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap: var(--space-3); margin-top: var(--space-4);">
+          <button type="button" class="btn btn-ghost" id="modal-task-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <span class="material-icons-round" aria-hidden="true">add</span>
+            Add Task
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    window.LearnXDatabaseState = {{ db_state | tojson | safe }};
+  </script>
+  <script src="../static/js/mock-data.js"></script>
+  <script src="../static/js/utils.js"></script>
+  <script src="../static/js/crud-engine.js"></script>
+  <script src="../static/js/student-dashboard.js"></script>
+</body>
+</html>
